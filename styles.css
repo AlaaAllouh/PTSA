@@ -1,0 +1,164 @@
+/* =====================
+       Variables & Base
+       ===================== */
+    :root {
+      --black: #000000;
+      --red: #D62828;
+      --green: #007A3D;
+      --white: #FFFFFF;
+      --gray-100: #F5F7FA;
+      --text: #2B2B2B;
+
+      --bg: var(--gray-100);
+      --surface: #ffffff;
+      --muted: #6c757d;
+      --link: var(--green);
+      --accent: var(--red);
+      --shadow: 0 6px 24px rgba(0,0,0,.07);
+      --radius: 1rem;
+      --transition: 200ms ease;
+    }
+
+    html, body {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: var(--link); }
+    a:hover { color: #005f2d; }
+
+    /* Navbar */
+    .navbar-brand img { height: 44px; width: 44px; object-fit: contain; }
+    .brand-text { font-weight: 800; letter-spacing: .2px; }
+    .nav-link.active { color: var(--red) !important; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(1100px 400px at 50% -200px, rgba(0,122,61,.15), transparent),
+                  linear-gradient(180deg, #ffffff 0%, var(--gray-100) 100%);
+      padding: 6rem 0 3rem;
+    }
+    .hero h1 { font-weight: 800; }
+    .hero .lead { color: #444; }
+    .hero-cta .btn { padding: .8rem 1.25rem; border-radius: .9rem; }
+
+    /* Cards */
+    .card {
+      border: 0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      background: var(--surface);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,.10); }
+    .icon-pill {
+      width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; background: rgba(0,122,61,.1); color: var(--green);
+    }
+
+    /* Section titles */
+    .section-title { font-weight: 800; position: relative; }
+    .section-title::after {
+      content: ""; position: absolute; inset-inline-end: 0; bottom: -8px; height: 3px; width: 80px;
+      background: linear-gradient(90deg, var(--green), var(--red));
+      border-radius: 3px;
+    }
+
+    /* Partners carousel */
+    .partner-logo { height: 56px; object-fit: contain; filter: grayscale(100%); opacity: .8; transition: opacity var(--transition); }
+    .partner-logo:hover { opacity: 1; filter: none; }
+
+    /* Footer */
+    footer { background: #0f1012; color: #ddd; }
+    footer a { color: #cce1d8; }
+    .footer-logo { height: 54px; width: 54px; }
+
+    /* Back to top */
+    #backToTop {
+      position: fixed; inset-inline-end: 1rem; bottom: 1rem; z-index: 1030;
+      opacity: 0; visibility: hidden; transition: var(--transition);
+    }
+    #backToTop.show { opacity: 1; visibility: visible; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(12px); transition: 500ms ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* RTL tweaks (when dir=ltr via toggle we keep layout nice) */
+    [dir="ltr"] .section-title::after { inset-inline-start: 0; inset-inline-end: auto; }
+
+/* =========================================================
+   Dark Theme — high-contrast, readable across the whole site
+   Triggered by: <html data-theme="dark">
+   ========================================================= */
+[data-theme="dark"] body { background:#0b0c0f; color:#f5f5f5; }
+
+/* Headings & copy */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 { color:#ffffff; }
+[data-theme="dark"] p,
+[data-theme="dark"] li,
+[data-theme="dark"] .lead { color:#e8e8e8; }
+
+/* Links */
+[data-theme="dark"] a { color:#4da6ff; text-decoration-color: rgba(77,166,255,.6); }
+[data-theme="dark"] a:hover { color:#80c0ff; text-decoration-color: rgba(128,192,255,.85); }
+
+/* Navbar */
+[data-theme="dark"] .navbar { background:#101216 !important; }
+[data-theme="dark"] .navbar .nav-link,
+[data-theme="dark"] .navbar-brand { color:#f5f5f5 !important; }
+[data-theme="dark"] .dropdown-menu { background:#13161c; border-color:#22262e; }
+[data-theme="dark"] .dropdown-item { color:#e8e8e8; }
+[data-theme="dark"] .dropdown-item:hover { background:#1c2129; }
+
+/* Cards / surfaces */
+[data-theme="dark"] .card { background:#12151b; border-color:#1f232a; color:#f0f0f0; }
+[data-theme="dark"] .list-group-item { background:#12151b; color:#e8e8e8; border-color:#1f232a; }
+[data-theme="dark"] .badge { filter: brightness(1.08); }
+
+/* Forms */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] textarea.form-control {
+  background:#0f1116; color:#f7f7f7; border-color:#2a2f39;
+}
+[data-theme="dark"] .form-control::placeholder { color:#b9bec9; }
+[data-theme="dark"] .input-group-text { background:#838a9b; color:#e0e0e0; border-color:#2a2f39; }
+[data-theme="dark"] .is-invalid { border-color:#c64545 !important; }
+
+/* Buttons */
+[data-theme="dark"] .btn { color:#fff; }
+[data-theme="dark"] .btn-outline-dark { border-color:#aaa; color:#eee; }
+[data-theme="dark"] .btn-outline-dark:hover { background:#333; }
+[data-theme="dark"] .btn-light { background:#2a2f39; color:#fff; border-color:#2a2f39; }
+
+/* Hero / sections / footer */
+[data-theme="dark"] .hero {
+  background: radial-gradient(1100px 400px at 50% -200px, rgba(214,40,40,.15), transparent),
+              linear-gradient(180deg, #0b0c0f 0%, #0f1216 100%);
+}
+[data-theme="dark"] footer { background:#0b0c0f; color:#ccc; }
+
+/* Section-title underline */
+.section-title { position: relative; display:inline-block; padding-bottom:10px; }
+.section-title::after {
+  content:""; position:absolute; left:50%; transform:translateX(-50%);
+  bottom:0; width:60px; height:3px;
+  background: linear-gradient(to right, #007A3D, #D62828);
+  border-radius: 2px;
+}
+[data-theme="dark"] .section-title::after { filter: brightness(1.15); }
+
+/* Tables & toasts */
+[data-theme="dark"] table { color:#e8e8e8; }
+[data-theme="dark"] thead { color:#fff; }
+[data-theme="dark"] tbody tr { border-color:#232831; }
+[data-theme="dark"] .toast { background:#1b1f27; color:#f0f0f0; border-color:#2a2f39; }
